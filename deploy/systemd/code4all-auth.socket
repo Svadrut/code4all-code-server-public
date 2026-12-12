@@ -1,0 +1,13 @@
+[Unit]
+Description=Code4All authentication socket
+
+[Socket]
+ListenStream=/run/code4all/auth.sock
+SocketUser=caddy
+SocketGroup=caddy
+SocketMode=0600
+DirectoryMode=0755
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

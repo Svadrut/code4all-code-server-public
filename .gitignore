@@ -1,0 +1,10 @@
+# deps
+node_modules/
+
+# generated and local state
+dist/
+generated/
+var/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

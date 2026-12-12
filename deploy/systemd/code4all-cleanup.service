@@ -1,0 +1,9 @@
+[Unit]
+Description=Delete expired Code4All sessions
+
+[Service]
+Type=oneshot
+User=root
+EnvironmentFile=/etc/code4all/code4all.env
+WorkingDirectory=/opt/code4all-auth
+ExecStart=/usr/bin/node /opt/code4all-auth/dist/src/cli.js sessions prune

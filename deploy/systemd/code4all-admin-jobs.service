@@ -1,0 +1,13 @@
+[Unit]
+Description=Process queued Code4All administrator jobs
+After=network.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/code4all/code4all.env
+WorkingDirectory=/opt/code4all-auth
+ExecStart=/usr/bin/node /opt/code4all-auth/dist/src/cli.js admin-jobs process
+
+PrivateTmp=yes
+ProtectHome=yes
+UMask=0077

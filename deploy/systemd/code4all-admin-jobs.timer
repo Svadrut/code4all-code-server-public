@@ -1,0 +1,11 @@
+[Unit]
+Description=Poll for Code4All administrator jobs
+
+[Timer]
+OnBootSec=5s
+OnUnitActiveSec=2s
+AccuracySec=1s
+Unit=code4all-admin-jobs.service
+
+[Install]
+WantedBy=timers.target

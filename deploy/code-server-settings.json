@@ -1,0 +1,45 @@
+{
+  "window.autoDetectColorScheme": false,
+  "window.confirmBeforeClose": "never",
+  "workbench.colorTheme": "Dark 2026",
+  "python.defaultInterpreterPath": "/usr/bin/python3",
+  "python.interpreter.infoVisibility": "never",
+  "python.experiments.enabled": false,
+  "python.experiments.optOutFrom": ["All"],
+  "python.useEnvironmentsExtension": false,
+  "python.logging.level": "off",
+  "python.terminal.activateEnvironment": false,
+  "python.terminal.shellIntegration.enabled": false,
+  "python-envs.terminal.autoActivationType": "off",
+  "python-envs.terminal.showActivateButton": false,
+  "jupyter.kernels.trusted": [
+    "/usr/share/jupyter/kernels/python3/kernel.json"
+  ],
+  "jupyter.kernels.excludePythonEnvironments": [
+    "/usr/bin/python3",
+    "/usr/bin/python3.11"
+  ],
+  "workbench.startupEditor": "none",
+  "window.title": "Code4All",
+  "chat.disableAIFeatures": true,
+  "chat.agentsControl.enabled": "hidden",
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "extensions.autoCheckUpdates": false,
+  "extensions.autoUpdate": false,
+  "extensions.allowed": {
+    "*": false,
+    "ms-python.python": true,
+    "ms-python.debugpy": true,
+    "ms-python.vscode-python-envs": true,
+    "ms-toolsai.jupyter": true,
+    "ms-toolsai.jupyter-keymap": true,
+    "ms-toolsai.jupyter-renderers": true,
+    "ms-toolsai.vscode-jupyter-cell-tags": true,
+    "ms-toolsai.vscode-jupyter-slideshow": true
+  },
+  "git.enabled": false,
+  "python.testing.promptToConfigure": false,
+  "python.testing.autoTestDiscoverOnSaveEnabled": false,
+  "python.testing.pytestEnabled": false,
+  "python.testing.unittestEnabled": false
+}

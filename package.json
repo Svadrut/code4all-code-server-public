@@ -1,0 +1,34 @@
+{
+  "name": "code4all-code-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Authentication and deployment tooling for isolated code-server accounts",
+  "bin": {
+    "code4all": "dist/src/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "demo": "tsx src/demo.ts",
+    "dev": "CODE4ALL_INSECURE_COOKIE=1 tsx watch src/index.ts",
+    "start": "node dist/src/index.js",
+    "test": "bun run build && node --test dist/tests/*.test.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "caddy:render": "tsx src/cli.ts caddy render"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.1",
+    "argon2": "^0.45.1",
+    "better-sqlite3": "^13.0.3",
+    "hono": "^4.13.4"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.6",
+    "typescript": "^7.0.2"
+  }
+}

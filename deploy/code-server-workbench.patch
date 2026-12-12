@@ -1,0 +1,55 @@
+--- a/usr/lib/code-server/lib/vscode/out/vs/code/browser/workbench/workbench.html
++++ b/usr/lib/code-server/lib/vscode/out/vs/code/browser/workbench/workbench.html
+@@ -28,10 +28,52 @@
+ 		<link rel="alternate icon" href="{{BASE}}/_static/src/browser/media/favicon.ico" type="image/x-icon" />
+ 		<link rel="manifest" href="{{VS_BASE}}/manifest.json" crossorigin="use-credentials" />
+ 		<link rel="stylesheet" href="{{WORKBENCH_WEB_BASE_URL}}/out/vs/code/browser/workbench/workbench.css">
++		<style>
++			/* hide extensions, source control and testing from students */
++			.monaco-workbench .activitybar .action-item:has(.codicon-extensions-view-icon),
++			.monaco-workbench .activitybar .action-item:has(.codicon-source-control-view-icon),
++			.monaco-workbench .activitybar .action-item:has(.codicon-test-view-icon) {
++				display: none !important;
++			}
++			/* only one python kernel is installed, so no kernel picker */
++			.monaco-workbench .kernel-action-view-item {
++				display: none !important;
++			}
++			#code4all-lessons-link {
++				position: fixed;
++				top: 3px;
++				left: 6px;
++				z-index: 10000;
++				height: 28px;
++				box-sizing: border-box;
++				padding: 0 8px;
++				border: 1px solid var(--vscode-widget-border, #454545);
++				border-radius: 5px;
++				color: var(--vscode-titleBar-activeForeground, #cccccc);
++				background: transparent;
++				font: 500 12px/26px system-ui, sans-serif;
++				text-decoration: none;
++				animation: code4all-lessons-fade-in 1s ease-out both;
++			}
++			#code4all-lessons-link:hover,
++			#code4all-lessons-link:focus-visible {
++				border-color: #3994bc;
++				background: transparent;
++				outline: none;
++			}
++			@keyframes code4all-lessons-fade-in {
++				from { opacity: 0; }
++				to { opacity: 1; }
++			}
++			@media (prefers-reduced-motion: reduce) {
++				#code4all-lessons-link { animation: none; }
++			}
++		</style>
+ 
+ 	</head>
+ 
+ 	<body aria-label="">
++		<a id="code4all-lessons-link" href="/lessons" title="Return to lesson selection">&#8592; Lessons</a>
+ 	</body>
+ 
+ 	<!-- Startup (do not modify order of script tags!) -->

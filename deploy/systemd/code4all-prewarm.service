@@ -1,0 +1,7 @@
+[Unit]
+Description=Prewarm enabled Code4All IDEs
+After=network.target code4all-auth.socket
+
+[Service]
+Type=oneshot
+ExecStart=/opt/code4all-auth/scripts/prewarm.sh

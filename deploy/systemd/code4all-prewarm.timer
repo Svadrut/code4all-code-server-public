@@ -1,0 +1,11 @@
+[Unit]
+Description=Prewarm Code4All IDEs before the daily class
+
+[Timer]
+# Change this to five minutes before the real class start time.
+OnCalendar=Mon..Fri *-*-* 16:55:00
+Persistent=false
+RandomizedDelaySec=0
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,35 @@
+[Unit]
+Description=Code4All authentication service
+Requires=code4all-auth.socket
+After=network.target
+
+[Service]
+Type=simple
+User=code4all-auth
+Group=code4all-auth
+EnvironmentFile=/etc/code4all/code4all.env
+WorkingDirectory=/opt/code4all-auth
+ExecStart=/usr/bin/node /opt/code4all-auth/dist/src/index.js
+Restart=on-failure
+RestartSec=2s
+
+NoNewPrivileges=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+ReadWritePaths=/var/lib/code4all-auth
+BindReadOnlyPaths=/srv/code4all/workspaces:/student-workspaces
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,50 @@
+[Unit]
+Description=Code4All IDE for %i
+After=network.target
+
+[Service]
+Type=exec
+User=code4all-%i
+Group=code4all-%i
+Environment='EXTENSIONS_GALLERY={"serviceUrl":"http://127.0.0.1:9","itemUrl":"http://127.0.0.1:9"}'
+RootDirectory=/srv/code4all/rootfs
+WorkingDirectory=/workspace
+BindPaths=/srv/code4all/workspaces/%i:/workspace
+BindPaths=/srv/code4all/state/%i:/state
+BindReadOnlyPaths=/etc/resolv.conf
+BindReadOnlyPaths=/srv/code4all/state/%i/extensions:/state/extensions
+BindReadOnlyPaths=/srv/code4all/state/%i/user-data/User/settings.json:/state/user-data/User/settings.json
+ExecStartPre=/bin/rm -f /state/code-server.sock
+ExecStart=/usr/bin/code-server --socket /state/code-server.sock --socket-mode 0600 --auth none --disable-workspace-trust --disable-telemetry --disable-update-check --disable-proxy --app-name Code4All --user-data-dir /state/user-data --extensions-dir /state/extensions
+ExecStartPost=+/bin/bash -c 'for attempt in {1..100}; do if [[ -S /state/code-server.sock ]]; then chown 999:988 /state/code-server.sock; exit 0; fi; sleep 0.05; done; exit 1'
+Restart=always
+RestartSec=2s
+RuntimeMaxSec=2h
+KillMode=control-group
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+ProcSubset=pid
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+MemoryHigh=768M
+MemoryMax=1250M
+CPUQuota=200%
+TasksMax=512
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
